@@ -5,8 +5,8 @@ require("dotenv").config()
 
 const Signup = async(req, res) => {
     try {
-        const { name, email, password, role } = req.body
-
+        const { name, email, password, isAdmin } = req.body
+        const role = isAdmin ? "admin" : "user";
         const userExist = await User.findOne({email})
 
         if(userExist) {
@@ -17,15 +17,21 @@ const Signup = async(req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10)
 
-        await User.create({
+        const newUser = await User.create({
             name,
             email,
             password: hashedPassword,
-            role: role || "user",
+            role
         })
 
         return res.status(200).json({
-            message: "User created successfully"
+            message: "User created successfully",
+            user: {
+                id: newUser._id,
+                name: newUser.name,
+                email: newUser.email,
+                role: newUser.role
+            }
         })
 
     } catch (error) {

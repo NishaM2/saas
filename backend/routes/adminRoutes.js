@@ -5,6 +5,7 @@ const { createPlan, updatePlan, deletePlan, getAllPlans } = require("../controll
 const { getAdminAnalytics } = require("../controllers/admiAnalytics")
 
 router.use(authMiddleware, admin)
+router.post("/plans", createPlan)
 router.put("/plans/:id", updatePlan)
 router.delete("/plans/:id", deletePlan)
 router.get("/plans", getAllPlans)

@@ -99,7 +99,7 @@ const getMySubscriptions = async (req, res) => {
 
 const getInvoices = async (req, res) => {
   try {
-    const subscriptionId = req.params
+    const { subscriptionId } = req.params
     const invoices = await stripe.invoices.list({
       subscription: subscriptionId,
       limit: 10,
